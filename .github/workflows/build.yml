@@ -9,6 +9,13 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.7" }
+      - name: Put files in folders
+        run: |
+          mkdir -p app/src/main/java/app/roaddeck
+          mv AndroidManifest.xml app/src/main/
+          mv MainActivity.java app/src/main/java/app/roaddeck/
+          mv "$(grep -l namespace *.gradle)" app/build.gradle
+          echo 'plugins { id "com.android.application" version "8.5.2" apply false }' > build.gradle
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: RoadDeck-apk, path: app/build/outputs/apk/debug/app-debug.apk }
